@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Add Listing – Job Agent{% endblock %}
+
+{% block content %}
+<h2>Add Job Listing</h2>
+<p class="meta">Paste a job listing below. Claude will extract the key details and research the company.</p>
+
+{% if error %}
+<div role="alert" style="background:var(--pico-del-color); color:#fff; padding:1rem; border-radius:var(--pico-border-radius); margin-bottom:1rem;">
+  <strong>Error:</strong> {{ error }}
+</div>
+{% endif %}
+
+<form method="post" action="/add" id="add-form">
+  <label for="url">Job listing URL <span class="meta">(optional)</span></label>
+  <input type="url" name="url" id="url" placeholder="https://..." style="margin-bottom:1rem;">
+  <textarea
+    name="listing"
+    id="listing"
+    rows="20"
+    placeholder="Paste the full job listing text here..."
+    required
+    style="font-family: monospace; font-size: 0.85rem;"
+  ></textarea>
+  <button type="submit" id="submit-btn">Extract &amp; Save</button>
+</form>
+
+<script>
+  document.getElementById('add-form').addEventListener('submit', function () {
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Extracting & researching… (20–30 seconds)';
+  });
+</script>
+{% endblock %}

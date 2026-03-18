@@ -1,0 +1,40 @@
+<div style="margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem;">
+
+  {% if questions.technical %}
+  <div class="card">
+    <h4 style="margin-top:0">Technical</h4>
+    <ol id="questions-technical" style="margin:0; padding-left:1.2rem;">
+      {% for q in questions.technical %}
+      <li style="margin-bottom:0.6rem; font-size:0.9rem;">{{ q }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+
+  {% if questions.behavioral %}
+  <div class="card">
+    <h4 style="margin-top:0">Behavioral</h4>
+    <ol id="questions-behavioral" style="margin:0; padding-left:1.2rem;">
+      {% for q in questions.behavioral %}
+      <li style="margin-bottom:0.6rem; font-size:0.9rem;">{{ q }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+
+  {% if questions.company_specific %}
+  <div class="card">
+    <h4 style="margin-top:0">Company Specific</h4>
+    <ol id="questions-company_specific" style="margin:0; padding-left:1.2rem;">
+      {% for q in questions.company_specific %}
+      <li style="margin-bottom:0.6rem; font-size:0.9rem;">{{ q }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+
+</div>
+
+<button id="answers-btn" style="margin-top:1rem;" onclick="getAnswers()">
+  Get Suggested Answers
+</button>

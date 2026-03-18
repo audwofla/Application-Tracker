@@ -1,0 +1,39 @@
+<div style="margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem;">
+
+  {% if answered.technical %}
+  <div class="card">
+    <h4 style="margin-top:0">Technical</h4>
+    {% for qa in answered.technical %}
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.25rem;">{{ loop.index }}. {{ qa.question }}</p>
+      <p style="font-size:0.85rem; color:var(--pico-muted-color); margin:0;">{{ qa.answer }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if answered.behavioral %}
+  <div class="card">
+    <h4 style="margin-top:0">Behavioral</h4>
+    {% for qa in answered.behavioral %}
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.25rem;">{{ loop.index }}. {{ qa.question }}</p>
+      <p style="font-size:0.85rem; color:var(--pico-muted-color); margin:0;">{{ qa.answer }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if answered.company_specific %}
+  <div class="card">
+    <h4 style="margin-top:0">Company Specific</h4>
+    {% for qa in answered.company_specific %}
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:0.9rem; font-weight:600; margin-bottom:0.25rem;">{{ loop.index }}. {{ qa.question }}</p>
+      <p style="font-size:0.85rem; color:var(--pico-muted-color); margin:0;">{{ qa.answer }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>

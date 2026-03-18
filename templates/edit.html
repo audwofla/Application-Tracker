@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Edit – {{ job.job_title }} – Job Agent{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+  <h2 style="margin:0">Edit Job</h2>
+  <a href="/jobs/{{ job.id }}" class="outline" role="button">Cancel</a>
+</div>
+
+<form method="post" action="/jobs/{{ job.id }}/edit">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+
+    <label>Job Title
+      <input type="text" name="job_title" value="{{ job.job_title }}" required>
+    </label>
+
+    <label>Company Name
+      <input type="text" name="company_name" value="{{ job.company_name }}" required>
+    </label>
+
+    <label>Location City
+      <input type="text" name="location_city" value="{{ job.location_city or '' }}">
+    </label>
+
+    <label>Location Type
+      <select name="location_type">
+        <option value="">— not specified —</option>
+        {% for opt in ['remote', 'hybrid', 'onsite'] %}
+        <option value="{{ opt }}" {% if job.location_type == opt %}selected{% endif %}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Salary Min
+      <input type="number" name="salary_min" value="{{ job.salary_min or '' }}">
+    </label>
+
+    <label>Salary Max
+      <input type="number" name="salary_max" value="{{ job.salary_max or '' }}">
+    </label>
+
+    <label>Currency
+      <input type="text" name="salary_currency" value="{{ job.salary_currency or '' }}" placeholder="USD">
+    </label>
+
+    <label>Experience Level
+      <select name="experience_level">
+        <option value="">— not specified —</option>
+        {% for opt in ['entry', 'mid', 'senior', 'staff', 'principal', 'executive'] %}
+        <option value="{{ opt }}" {% if job.experience_level == opt %}selected{% endif %}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Job Type
+      <select name="job_type">
+        <option value="">— not specified —</option>
+        {% for opt in ['full-time', 'part-time', 'contract', 'internship'] %}
+        <option value="{{ opt }}" {% if job.job_type == opt %}selected{% endif %}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Application Deadline
+      <input type="date" name="application_deadline" value="{{ job.application_deadline or '' }}">
+    </label>
+
+    <label style="grid-column:1/-1">Listing URL
+      <input type="url" name="url" value="{{ job.url or '' }}" placeholder="https://...">
+    </label>
+
+    <label style="grid-column:1/-1">Required Skills <span class="meta">(comma-separated)</span>
+      <input type="text" name="required_skills" value="{{ (job.required_skills or []) | join(', ') }}">
+    </label>
+
+    <label style="grid-column:1/-1">Preferred Skills <span class="meta">(comma-separated)</span>
+      <input type="text" name="preferred_skills" value="{{ (job.preferred_skills or []) | join(', ') }}">
+    </label>
+
+    <label style="grid-column:1/-1">Benefits <span class="meta">(comma-separated)</span>
+      <input type="text" name="benefits" value="{{ (job.benefits or []) | join(', ') }}">
+    </label>
+
+  </div>
+
+  <div style="margin-top:1.5rem; display:flex; gap:0.5rem;">
+    <button type="submit">Save Changes</button>
+    <a href="/jobs/{{ job.id }}" role="button" class="outline">Cancel</a>
+  </div>
+</form>
+{% endblock %}

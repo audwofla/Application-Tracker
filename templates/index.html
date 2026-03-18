@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}All Jobs – Job Agent{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom:1.5rem">Saved Jobs <span class="meta">({{ jobs|length }})</span></h2>
+
+{% if jobs %}
+<figure>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>Salary</th>
+        <th>Level</th>
+        <th>Added</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for job in jobs %}
+      <tr onclick="window.location='/jobs/{{ job.id }}'">
+        <td class="meta">{{ job.id }}</td>
+        <td><strong>{{ job.job_title }}</strong></td>
+        <td>{{ job.company_name }}</td>
+        <td>
+          {% if job.location_type %}
+            <span class="tag muted">{{ job.location_type }}</span>
+          {% endif %}
+          {{ job.location_city or '' }}
+        </td>
+        <td>{{ fmt_salary(job.salary_min, job.salary_max, job.salary_currency) or '—' }}</td>
+        <td>{{ job.experience_level or '—' }}</td>
+        <td class="meta">{{ job.created_at.strftime('%b %d, %Y') if job.created_at else '' }}</td>
+        <td onclick="event.stopPropagation()">
+          <form method="post" action="/jobs/{{ job.id }}/delete" onsubmit="return confirm('Delete this job?')" style="margin:0">
+            <button type="submit" style="padding:0.2rem 0.6rem; font-size:0.75rem; background:#dc2626; border-color:#dc2626; color:#fff;">✕</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</figure>
+{% else %}
+<div style="text-align:center; padding:4rem; color:var(--pico-muted-color)">
+  <p>No jobs yet.</p>
+  <a href="/add" role="button">Add your first listing</a>
+</div>
+{% endif %}
+{% endblock %}

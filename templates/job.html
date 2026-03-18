@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block title %}{{ job.job_title }} at {{ job.company_name }} – Job Agent{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center;">
+  <a href="/" class="meta" style="font-size:0.85rem">← All Jobs</a>
+  <form method="post" action="/jobs/{{ job.id }}/delete" onsubmit="return confirm('Delete this job?')">
+    <button type="submit" class="outline" style="color:#dc2626; border-color:#dc2626;">Delete</button>
+  </form>
+</div>
+
+<div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:1rem; flex-wrap:wrap; gap:1rem;">
+  <div>
+    <h2 style="margin:0">{{ job.job_title }}</h2>
+    <p class="meta" style="margin:0.25rem 0 0">{{ job.company_name }}
+      {% if job.location_city %} · {{ job.location_city }}{% endif %}
+      {% if job.location_type %} · <span class="tag muted">{{ job.location_type }}</span>{% endif %}
+    </p>
+  </div>
+  {% set salary = fmt_salary(job.salary_min, job.salary_max, job.salary_currency) %}
+  {% if salary %}
+  <div style="text-align:right">
+    <strong style="font-size:1.1rem">{{ salary }}</strong>
+    {% if job.job_type %}<p class="meta" style="margin:0">{{ job.job_type }}</p>{% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% if job.summary %}
+<p style="margin:1.5rem 0; font-size:1rem; border-left: 3px solid var(--pico-primary); padding-left:1rem;">
+  {{ job.summary }}
+</p>
+{% endif %}
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.5rem;">
+
+  <!-- Left column: job details -->
+  <div>
+    <div class="card">
+      <h4 style="margin-top:0">Details</h4>
+      <table>
+        <tbody>
+          {% if job.experience_level %}
+          <tr><td class="meta">Experience</td><td>{{ job.experience_level }}</td></tr>
+          {% endif %}
+          {% if job.industry %}
+          <tr><td class="meta">Industry</td><td>{{ job.industry }}</td></tr>
+          {% endif %}
+          {% if job.job_type %}
+          <tr><td class="meta">Type</td><td>{{ job.job_type }}</td></tr>
+          {% endif %}
+          {% if job.application_deadline %}
+          <tr><td class="meta">Deadline</td><td>{{ job.application_deadline }}</td></tr>
+          {% endif %}
+          {% if job.url %}
+          <tr><td class="meta">Link</td><td><a href="{{ job.url }}" target="_blank" rel="noopener">View listing ↗</a></td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if job.required_skills %}
+    <div class="card">
+      <h4 style="margin-top:0">Required Skills</h4>
+      {% for skill in job.required_skills %}
+        <span class="tag">{{ skill }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if job.preferred_skills %}
+    <div class="card">
+      <h4 style="margin-top:0">Preferred Skills</h4>
+      {% for skill in job.preferred_skills %}
+        <span class="tag muted">{{ skill }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if job.benefits %}
+    <div class="card">
+      <h4 style="margin-top:0">Benefits</h4>
+      {% for benefit in job.benefits %}
+        <span class="tag muted">{{ benefit }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Right column: company research -->
+  {% if company %}
+  <div>
+    <div class="card">
+      <h4 style="margin-top:0">About {{ company.company_name }}</h4>
+      <p>{{ company.overview }}</p>
+      <table>
+        <tbody>
+          {% if company.size_range %}
+          <tr><td class="meta">Size</td><td>{{ company.size_range }}</td></tr>
+          {% endif %}
+          {% if company.founded_year %}
+          <tr><td class="meta">Founded</td><td>{{ company.founded_year }}</td></tr>
+          {% endif %}
+          {% if company.industry %}
+          <tr><td class="meta">Industry</td><td>{{ company.industry }}</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if company.known_for %}
+    <div class="card">
+      <h4 style="margin-top:0">Known For</h4>
+      <p style="margin:0">{{ company.known_for }}</p>
+    </div>
+    {% endif %}
+
+    {% if company.tech_stack %}
+    <div class="card">
+      <h4 style="margin-top:0">Tech Stack</h4>
+      {% for tech in company.tech_stack %}
+        <span class="tag">{{ tech }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if company.culture_notes %}
+    <div class="card">
+      <h4 style="margin-top:0">Culture</h4>
+      <p style="margin:0">{{ company.culture_notes }}</p>
+    </div>
+    {% endif %}
+
+    {% if company.notable_info %}
+    <div class="card">
+      <h4 style="margin-top:0">Notable</h4>
+      <p style="margin:0">{{ company.notable_info }}</p>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+
+<div style="margin-top:2rem">
+  <button id="questions-btn" onclick="generateQuestions()">
+    Generate Interview Questions
+  </button>
+  <div id="questions-container"></div>
+</div>
+
+<script>
+  const JOB_ID = {{ job.id }};
+
+  async function generateQuestions() {
+    const btn = document.getElementById('questions-btn');
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Generating questions…';
+    try {
+      const res = await fetch(`/jobs/${JOB_ID}/questions`, { method: 'POST' });
+      const html = await res.text();
+      document.getElementById('questions-container').innerHTML = html;
+      btn.style.display = 'none';
+    } catch (e) {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = 'Generate Interview Questions';
+      alert('Failed to generate questions. Try again.');
+    }
+  }
+
+  async function getAnswers() {
+    const btn = document.getElementById('answers-btn');
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Generating answers…';
+
+    const questions = {};
+    ['technical', 'behavioral', 'company_specific'].forEach(section => {
+      const list = document.getElementById(`questions-${section}`);
+      if (list) {
+        questions[section] = Array.from(list.querySelectorAll('li')).map(li => li.textContent.trim());
+      }
+    });
+
+    try {
+      const res = await fetch(`/jobs/${JOB_ID}/answers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(questions),
+      });
+      const html = await res.text();
+      document.getElementById('questions-container').innerHTML = html;
+    } catch (e) {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = 'Get Suggested Answers';
+      alert('Failed to generate answers. Try again.');
+    }
+  }
+</script>
+
+<details style="margin-top:2rem">
+  <summary class="meta">Raw listing text</summary>
+  <pre style="white-space:pre-wrap; font-size:0.8rem; margin-top:0.5rem;">{{ job.raw_text }}</pre>
+</details>
+{% endblock %}

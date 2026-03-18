@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Job Agent{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    nav { border-bottom: 1px solid var(--pico-muted-border-color); margin-bottom: 2rem; }
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 2rem;
+      padding: 0.15rem 0.65rem;
+      font-size: 0.8rem;
+      margin: 0.15rem;
+    }
+    .tag.muted {
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .meta { color: var(--pico-muted-color); font-size: 0.9rem; }
+    .card { padding: 1.5rem; border: 1px solid var(--pico-muted-border-color); border-radius: var(--pico-border-radius); margin-bottom: 1rem; }
+    table { font-size: 0.9rem; }
+    tr:hover td { background: var(--pico-muted-background); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav class="container-fluid">
+    <ul>
+      <li><strong><a href="/" style="text-decoration:none">🗂 Job Agent</a></strong></li>
+    </ul>
+    <ul>
+      <li><a href="/">All Jobs</a></li>
+      <li><a href="/add" role="button">+ Add Listing</a></li>
+    </ul>
+  </nav>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
